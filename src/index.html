@@ -1,0 +1,28 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101e30">
+<title>Человек Лысюк</title><link rel="stylesheet" href="style.css">
+<body><main>
+<section class="cover"><img src="cover.jpg" alt="Обложка комикса «Человек Лысюк»"></section>
+<section class="arcade">
+<header><strong>БЛАГОВЕЩЕНСК COMICS</strong><button id="mute" aria-pressed="false">Звук вкл.</button></header>
+<section id="intro" class="panel">
+<h1>Человек <em>Лысюк</em></h1><p>Лысюк вышел на охоту за кадрами. У тебя пять секунд, чтобы дать дёру.</p>
+<div id="splash"><button id="skip" class="primary">Открыть игру</button></div>
+<div id="setup" hidden>
+<label>Район<select id="district"></select></label>
+<label>Сложность<select id="mode"></select></label>
+<button id="start" class="primary">Начать погоню</button>
+<button id="rules">Как играть</button><button id="records">Рекорды</button>
+</div></section>
+<section id="play" hidden>
+<div id="hud"><span id="clock"></span><span id="items"></span><button id="pause">Пауза</button></div>
+<div class="screen"><canvas id="canvas" width="480" height="416" aria-label="Карта погони"></canvas><p id="banner" role="status"></p></div>
+<div class="dpad" aria-label="Управление">
+<button data-d="0" aria-label="Вправо">▶</button><button data-d="1" aria-label="Вниз">▼</button><button data-d="2" aria-label="Влево">◀</button><button data-d="3" aria-label="Вверх">▲</button>
+</div></section>
+<section id="result" class="panel" hidden><h2 id="outcome"></h2><p id="stats"></p><button id="again" class="primary">Реванш</button><button id="share" hidden>Поделиться в Telegram</button><button id="menu">В меню</button></section>
+<dialog id="rulesDialog"><h2>Как играть</h2><p>Собери жёлтые плёнки и беги к зелёному выходу. Красные самокаты замедляют. Голубой энергетик даёт щит, ускорение и на три секунды останавливает Лысюка.</p><p>Лысюк ищет кратчайший путь, делает рывки, ослепляет вспышкой и тормозит тебя ноутбуком. Удерживай стрелки на экране, стрелки клавиатуры или WASD.</p><form method="dialog"><button>Закрыть</button></form></dialog>
+<dialog id="recordDialog"><h2>Рекорды</h2><p id="recordStatus" role="status"></p><div class="scroll"><table><thead><tr><th>Игрок</th><th>Очки</th><th>Время</th><th>Район</th><th>Сложность</th><th>Дата</th></tr></thead><tbody id="rows"></tbody></table></div><form method="dialog"><button>Закрыть</button></form></dialog>
+<footer>Собери плёнки · Доберись до выхода</footer>
+</section></main><script src="audio.js"></script><script type="module" src="game.js"></script></body></html>
